@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Pro — скачать для Windows и Android</title>
+<meta name="description" content="Study Pro — расписание, задачи, новости и личный кабинет для студентов Подмосковного политехнического колледжа. Бесплатно для Windows и Android.">
+<link rel="icon" href="favicon.ico">
+<style>
+  :root { --navy: #042B7D; --blue: #0F6CBF; --ice: #7FBEFF; --text: #14213D; --sub: #5B6B85; --bg: #F3F6FB; --card: #fff; --line: #E2E8F2; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.5; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  header.hero { color: #fff; background: radial-gradient(1200px 600px at 85% 10%, #1C7FD9 0%, transparent 60%), linear-gradient(135deg, #031E5C, var(--navy) 45%, var(--blue)); overflow: hidden; position: relative; }
+  nav { display: flex; align-items: center; gap: 12px; padding: 22px 0; }
+  nav img { width: 40px; height: 40px; }
+  nav b { font-size: 20px; }
+  nav .sp { flex: 1; }
+  nav a.lnk { text-decoration: none; opacity: .85; font-weight: 600; font-size: 15px; padding: 8px 12px; border-radius: 10px; }
+  nav a.lnk:hover { opacity: 1; background: rgba(255,255,255,.1); }
+  .hero-in { display: grid; grid-template-columns: 1.15fr .85fr; gap: 30px; align-items: center; padding: 40px 0 90px; }
+  .hero h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.08; letter-spacing: -.02em; }
+  .hero h1 span { color: var(--ice); }
+  .hero p.lead { font-size: 19px; opacity: .88; margin: 18px 0 30px; max-width: 560px; }
+  .hand { width: 100%; max-width: 380px; justify-self: center; filter: drop-shadow(0 30px 60px rgba(0,20,80,.55)); }
+
+  .btns { display: flex; flex-wrap: wrap; gap: 14px; }
+  .dl { display: inline-flex; align-items: center; gap: 14px; padding: 14px 22px 14px 18px; border-radius: 16px; text-decoration: none; font-weight: 700; transition: transform .2s, box-shadow .2s, background .2s; }
+  .dl svg { width: 30px; height: 30px; flex: none; }
+  .dl small { display: block; font-weight: 500; font-size: 12.5px; opacity: .75; }
+  .dl.w { background: #fff; color: var(--navy); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  .dl.a { background: rgba(255,255,255,.12); color: #fff; border: 1.5px solid rgba(255,255,255,.35); }
+  .dl:hover { transform: translateY(-2px); }
+  .dl.a:hover { background: rgba(255,255,255,.2); }
+
+  .shot { margin-top: -60px; position: relative; }
+  .shot img { width: 100%; border-radius: 18px; box-shadow: 0 30px 80px rgba(4,43,125,.25); display: block; border: 1px solid var(--line); }
+
+  section { padding: 80px 0 0; }
+  h2 { font-size: 34px; letter-spacing: -.01em; margin-bottom: 8px; }
+  .sub { color: var(--sub); font-size: 17px; margin-bottom: 34px; }
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); }
+  .f { background: var(--card); border-radius: 18px; padding: 24px; border: 1px solid var(--line); }
+  .f i { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-style: normal; font-size: 22px; margin-bottom: 14px; }
+  .f b { display: block; font-size: 17px; margin-bottom: 4px; }
+  .f p { color: var(--sub); font-size: 15px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .two img { width: 100%; border-radius: 14px; border: 1px solid var(--line); display: block; }
+  .cap { color: var(--sub); font-size: 14px; margin-top: 8px; text-align: center; }
+
+  .plat { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .p { background: var(--card); border-radius: 22px; padding: 30px; border: 1px solid var(--line); display: flex; flex-direction: column; }
+  .p .top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .p .top svg { width: 44px; height: 44px; }
+  .p h3 { font-size: 22px; }
+  .p .ver { color: var(--sub); font-size: 14px; }
+  .p ol { padding-left: 20px; color: var(--sub); font-size: 15px; margin: 6px 0 22px; flex: 1; }
+  .p ol li { margin: 6px 0; }
+  .p ol b { color: var(--text); }
+  .big { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 15px; border-radius: 14px; background: linear-gradient(135deg, var(--navy), var(--blue)); color: #fff; text-decoration: none; font-weight: 700; font-size: 16px; transition: filter .2s, transform .2s; }
+  .big:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  .big svg { width: 20px; height: 20px; }
+
+  footer { margin-top: 90px; padding: 34px 0 40px; border-top: 1px solid var(--line); color: var(--sub); font-size: 14px; }
+  footer .row { display: flex; flex-wrap: wrap; gap: 10px 30px; justify-content: space-between; }
+
+  @media (max-width: 860px) {
+    .hero-in, .plat, .two { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .hand { max-width: 220px; order: -1; }
+    nav a.lnk { display: none; }
+  }
+  @media (max-width: 540px) { .grid { grid-template-columns: 1fr; } .dl { width: 100%; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav>
+      <img src="img/icon.png" alt="">
+      <b>Study Pro</b>
+      <span class="sp"></span>
+      <a class="lnk" href="#features">Возможности</a>
+      <a class="lnk" href="#download">Скачать</a>
+    </nav>
+    <div class="hero-in">
+      <div>
+        <h1>Вся учёба <span>в одном</span> приложении</h1>
+        <p class="lead">Расписание, задачи, новости и личный кабинет для студентов Подмосковного политехнического колледжа. Бесплатно, без рекламы.</p>
+        <div class="btns">
+          <a class="dl w" id="btnWin" href="https://github.com/archer403/studypro/releases">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
+            <span>Скачать для Windows<small id="winInfo">Windows 10 и 11 · установщик MSI</small></span>
+          </a>
+          <a class="dl a" href="https://github.com/archer403/studypro/releases/latest/download/StudyPro.apk">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.69-.4l-1.86 3.22a11.4 11.4 0 0 0-9.78 0L5.25 5.9a.4.4 0 0 0-.69.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+            <span>Скачать для Android<small id="apkInfo">APK · Android 8 и новее</small></span>
+          </a>
+        </div>
+      </div>
+      <img class="hand" src="img/hand.png" alt="">
+    </div>
+  </div>
+</header>
+
+<div class="wrap shot"><img src="img/home.jpg" alt="Study Pro для Windows — главная"></div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Что умеет Study Pro</h2>
+    <p class="sub">Всё, что нужно студенту каждый день — на телефоне и на компьютере.</p>
+    <div class="grid">
+      <div class="f"><i style="background:#E5F0FC">📅</i><b>Расписание группы</b><p>Пары на две недели, подгруппы рядом, «сейчас идёт» и сколько осталось до конца пары.</p></div>
+      <div class="f"><i style="background:#FDF1E1">🔔</i><b>Уведомления</b><p>Напомнит о паре заранее и сообщит, если расписание изменилось.</p></div>
+      <div class="f"><i style="background:#E7F5E9">✅</i><b>Задачи и заметки</b><p>Домашние задания со сроками и напоминаниями. Общие на телефоне и компьютере.</p></div>
+      <div class="f"><i style="background:#F1E8FC">🎓</i><b>Личный кабинет</b><p>Курсы, оценки, сроки сдачи, сообщения и онлайн-занятия с lk.politeh-mo.ru.</p></div>
+      <div class="f"><i style="background:#E1F6F3">📰</i><b>Новости колледжа</b><p>Свежие новости с сайта колледжа прямо в приложении.</p></div>
+      <div class="f"><i style="background:#FCE4EE">🔒</i><b>Код-пароль</b><p>Защита кодом, отпечатком или Windows Hello. Пароль от кабинета не хранится.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Светлая и тёмная тема</h2>
+    <p class="sub">На компьютере — работа в фоне у часов, мини-окно «Сейчас пара» и автозапуск.</p>
+    <div class="two">
+      <div><img src="img/sched.jpg" alt="Расписание" loading="lazy"><div class="cap">Расписание с подгруппами</div></div>
+      <div><img src="img/dark.jpg" alt="Тёмная тема" loading="lazy"><div class="cap">Тёмная тема</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2>Скачать</h2>
+    <p class="sub">Приложение обновляется само — скачать нужно только один раз.</p>
+    <div class="plat">
+      <div class="p">
+        <div class="top">
+          <svg viewBox="0 0 24 24" fill="#0F6CBF"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
+          <div><h3>Windows</h3><div class="ver" id="winVer">Windows 10 и 11 (64-бит)</div></div>
+        </div>
+        <ol>
+          <li>Скачай <b>StudyPro.msi</b> и открой его.</li>
+          <li>Если Windows покажет «Система Windows защитила ваш компьютер» — нажми <b>Подробнее → Выполнить в любом случае</b>.</li>
+          <li>Прими соглашение и нажми <b>Установить</b>, затем «Да» в окне Windows.</li>
+          <li>Study Pro появится в «Пуске» и на рабочем столе.</li>
+        </ol>
+        <a class="big" id="btnWin2" href="https://github.com/archer403/studypro/releases">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>Скачать для Windows</a>
+      </div>
+      <div class="p">
+        <div class="top">
+          <svg viewBox="0 0 24 24" fill="#3DDC84"><path d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.69-.4l-1.86 3.22a11.4 11.4 0 0 0-9.78 0L5.25 5.9a.4.4 0 0 0-.69.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+          <div><h3>Android</h3><div class="ver" id="apkVer">Android 8 и новее</div></div>
+        </div>
+        <ol>
+          <li>Открой эту страницу на телефоне и скачай <b>StudyPro.apk</b>.</li>
+          <li>Открой файл. Если телефон спросит — разреши <b>установку из этого источника</b>.</li>
+          <li>Нажми <b>Установить</b>.</li>
+          <li>Выбери группу — расписание загрузится само.</li>
+        </ol>
+        <a class="big" href="https://github.com/archer403/studypro/releases/latest/download/StudyPro.apk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>Скачать для Android</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <div>© 2026 Study Pro · Усаров Кувончбек Зафарович, группа 1525-2</div>
+    <div>Неофициальное приложение, не связано с администрацией колледжа · <a href="https://github.com/archer403/studypro/releases">Все версии</a></div>
+  </div>
+</footer>
+
+<script>
+  // находим свежие версии на GitHub: Windows — релизы win-v*, Android — последний релиз
+  const mb = n => (n / 1048576).toFixed(1).replace('.', ',') + ' МБ';
+  fetch('https://api.github.com/repos/archer403/studypro/releases?per_page=30')
+    .then(r => r.json())
+    .then(list => {
+      const win = list.find(x => /^win-v\d+$/.test(x.tag_name) && x.assets.some(a => /\.msi$/i.test(a.name)));
+      if (win) {
+        const a = win.assets.find(a => /\.msi$/i.test(a.name));
+        const v = (win.name.match(/[\d.]+$/) || [''])[0];
+        for (const id of ['btnWin', 'btnWin2']) document.getElementById(id).href = a.browser_download_url;
+        document.getElementById('winInfo').textContent = `Версия ${v} · MSI · ${mb(a.size)}`;
+        document.getElementById('winVer').textContent = `Версия ${v} · Windows 10 и 11 (64-бит) · ${mb(a.size)}`;
+      }
+      const apk = list.find(x => /^v\d+$/.test(x.tag_name) && x.assets.some(a => /\.apk$/i.test(a.name)));
+      if (apk) {
+        const a = apk.assets.find(a => /\.apk$/i.test(a.name));
+        const v = (apk.name.match(/[\d.]+$/) || [''])[0];
+        document.getElementById('apkInfo').textContent = `Версия ${v} · APK · ${mb(a.size)}`;
+        document.getElementById('apkVer').textContent = `Версия ${v} · Android 8 и новее · ${mb(a.size)}`;
+      }
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
