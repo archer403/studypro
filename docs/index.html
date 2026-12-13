@@ -43,7 +43,11 @@
   .sub { color: var(--sub); font-size: 17px; margin-bottom: 34px; }
   .grid { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); }
   .f { background: var(--card); border-radius: 18px; padding: 24px; border: 1px solid var(--line); }
-  .f i { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-style: normal; font-size: 22px; margin-bottom: 14px; }
+  .f i { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 14px; color: var(--c); background: var(--bg); transition: transform .25s, background .25s, color .25s; }
+  .f i svg { width: 24px; height: 24px; }
+  .f { transition: transform .25s, box-shadow .25s; }
+  .f:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(4,43,125,.1); }
+  .f:hover i { background: var(--c); color: #fff; transform: scale(1.06); }
   .f b { display: block; font-size: 17px; margin-bottom: 4px; }
   .f p { color: var(--sub); font-size: 15px; }
 
@@ -114,12 +118,12 @@
     <h2>Что умеет Study Pro</h2>
     <p class="sub">Всё, что нужно студенту каждый день — на телефоне и на компьютере.</p>
     <div class="grid">
-      <div class="f"><i style="background:#E5F0FC">📅</i><b>Расписание группы</b><p>Пары на две недели, подгруппы рядом, «сейчас идёт» и сколько осталось до конца пары.</p></div>
-      <div class="f"><i style="background:#FDF1E1">🔔</i><b>Уведомления</b><p>Напомнит о паре заранее и сообщит, если расписание изменилось.</p></div>
-      <div class="f"><i style="background:#E7F5E9">✅</i><b>Задачи и заметки</b><p>Домашние задания со сроками и напоминаниями. Общие на телефоне и компьютере.</p></div>
-      <div class="f"><i style="background:#F1E8FC">🎓</i><b>Личный кабинет</b><p>Курсы, оценки, сроки сдачи, сообщения и онлайн-занятия с lk.politeh-mo.ru.</p></div>
-      <div class="f"><i style="background:#E1F6F3">📰</i><b>Новости колледжа</b><p>Свежие новости с сайта колледжа прямо в приложении.</p></div>
-      <div class="f"><i style="background:#FCE4EE">🔒</i><b>Код-пароль</b><p>Защита кодом, отпечатком или Windows Hello. Пароль от кабинета не хранится.</p></div>
+      <div class="f"><i style="--c:#0F6CBF;--bg:#E5F0FC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></svg></i><b>Расписание группы</b><p>Пары на две недели, подгруппы рядом, «сейчас идёт» и сколько осталось до конца пары.</p></div>
+      <div class="f"><i style="--c:#C77700;--bg:#FDF1E1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></i><b>Уведомления</b><p>Напомнит о паре заранее и сообщит, если расписание изменилось.</p></div>
+      <div class="f"><i style="--c:#357A38;--bg:#E7F5E9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m8 12.5 3 3 5.5-6"/></svg></i><b>Задачи и заметки</b><p>Домашние задания со сроками и напоминаниями. Общие на телефоне и компьютере.</p></div>
+      <div class="f"><i style="--c:#8B44D6;--bg:#F1E8FC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5M22 9.5V15"/></svg></i><b>Личный кабинет</b><p>Курсы, оценки, сроки сдачи, сообщения и онлайн-занятия с lk.politeh-mo.ru.</p></div>
+      <div class="f"><i style="--c:#0D9E8F;--bg:#E1F6F3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="15" height="16" rx="2"/><path d="M18 8h2a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H5M7 8h7M7 12h7M7 16h4"/></svg></i><b>Новости колледжа</b><p>Свежие новости с сайта колледжа прямо в приложении.</p></div>
+      <div class="f"><i style="--c:#C2185B;--bg:#FCE4EE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10.5" rx="3"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5M12 15v2.5"/></svg></i><b>Код-пароль</b><p>Защита кодом, отпечатком или Windows Hello. Пароль от кабинета не хранится.</p></div>
     </div>
   </div>
 </section>
