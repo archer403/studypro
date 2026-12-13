@@ -96,11 +96,11 @@
         <h1>Вся учёба <span>в одном</span> приложении</h1>
         <p class="lead">Расписание, задачи, новости и личный кабинет для студентов Подмосковного политехнического колледжа. Бесплатно, без рекламы.</p>
         <div class="btns">
-          <a class="dl w" id="btnWin" href="https://github.com/archer403/studypro/releases">
+          <a class="dl w" id="btnWin" href="dl/StudyPro.msi" download>
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
             <span>Скачать для Windows<small id="winInfo">Windows 10 и 11 · установщик MSI</small></span>
           </a>
-          <a class="dl a" href="https://github.com/archer403/studypro/releases/latest/download/StudyPro.apk">
+          <a class="dl a" href="dl/StudyPro.apk" download>
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.69-.4l-1.86 3.22a11.4 11.4 0 0 0-9.78 0L5.25 5.9a.4.4 0 0 0-.69.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
             <span>Скачать для Android<small id="apkInfo">APK · Android 8 и новее</small></span>
           </a>
@@ -152,10 +152,10 @@
         <ol>
           <li>Скачай <b>StudyPro.msi</b> и открой его.</li>
           <li>Если Windows покажет «Система Windows защитила ваш компьютер» — нажми <b>Подробнее → Выполнить в любом случае</b>.</li>
-          <li>Прими соглашение и нажми <b>Установить</b>, затем «Да» в окне Windows.</li>
+          <li>Прими <a href="terms.html">соглашение</a> и нажми <b>Установить</b>, затем «Да» в окне Windows.</li>
           <li>Study Pro появится в «Пуске» и на рабочем столе.</li>
         </ol>
-        <a class="big" id="btnWin2" href="https://github.com/archer403/studypro/releases">
+        <a class="big" id="btnWin2" href="dl/StudyPro.msi" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>Скачать для Windows</a>
       </div>
       <div class="p">
@@ -169,7 +169,7 @@
           <li>Нажми <b>Установить</b>.</li>
           <li>Выбери группу — расписание загрузится само.</li>
         </ol>
-        <a class="big" href="https://github.com/archer403/studypro/releases/latest/download/StudyPro.apk">
+        <a class="big" href="dl/StudyPro.apk" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>Скачать для Android</a>
       </div>
     </div>
@@ -178,34 +178,22 @@
 
 <footer>
   <div class="wrap row">
-    <div>© 2026 Study Pro · Усаров Кувончбек Зафарович, группа 1525-2</div>
-    <div>Неофициальное приложение, не связано с администрацией колледжа · <a href="https://github.com/archer403/studypro/releases">Все версии</a></div>
+    <div>© 2026 Study Pro · Усаров Кувончбек Зафарович, группа 1525-2 · 12+</div>
+    <div><a href="terms.html">Пользовательское соглашение</a> · <a href="privacy.html">Политика конфиденциальности</a></div>
   </div>
+  <div class="wrap" style="margin-top:10px">Неофициальное приложение, не связано с администрацией колледжа. Сайт не использует cookie и счётчики посещений.</div>
 </footer>
 
 <script>
-  // находим свежие версии на GitHub: Windows — релизы win-v*, Android — последний релиз
+  // версии и размеры файлов — из version.json рядом с сайтом (обновляется при выпуске)
   const mb = n => (n / 1048576).toFixed(1).replace('.', ',') + ' МБ';
-  fetch('https://api.github.com/repos/archer403/studypro/releases?per_page=30')
-    .then(r => r.json())
-    .then(list => {
-      const win = list.find(x => /^win-v\d+$/.test(x.tag_name) && x.assets.some(a => /\.msi$/i.test(a.name)));
-      if (win) {
-        const a = win.assets.find(a => /\.msi$/i.test(a.name));
-        const v = (win.name.match(/[\d.]+$/) || [''])[0];
-        for (const id of ['btnWin', 'btnWin2']) document.getElementById(id).href = a.browser_download_url;
-        document.getElementById('winInfo').textContent = `Версия ${v} · MSI · ${mb(a.size)}`;
-        document.getElementById('winVer').textContent = `Версия ${v} · Windows 10 и 11 (64-бит) · ${mb(a.size)}`;
-      }
-      const apk = list.find(x => /^v\d+$/.test(x.tag_name) && x.assets.some(a => /\.apk$/i.test(a.name)));
-      if (apk) {
-        const a = apk.assets.find(a => /\.apk$/i.test(a.name));
-        const v = (apk.name.match(/[\d.]+$/) || [''])[0];
-        document.getElementById('apkInfo').textContent = `Версия ${v} · APK · ${mb(a.size)}`;
-        document.getElementById('apkVer').textContent = `Версия ${v} · Android 8 и новее · ${mb(a.size)}`;
-      }
-    })
-    .catch(() => {});
+  fetch('version.json', { cache: 'no-cache' }).then(r => r.json()).then(v => {
+    const set = (id, t) => document.getElementById(id).textContent = t;
+    set('winInfo', `Версия ${v.win.version} · MSI · ${mb(v.win.size)}`);
+    set('winVer', `Версия ${v.win.version} · Windows 10 и 11 (64-бит) · ${mb(v.win.size)}`);
+    set('apkInfo', `Версия ${v.android.version} · APK · ${mb(v.android.size)}`);
+    set('apkVer', `Версия ${v.android.version} · Android 8 и новее · ${mb(v.android.size)}`);
+  }).catch(() => {});
 </script>
 </body>
 </html>
