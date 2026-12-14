@@ -1,10 +1,15 @@
 {
     "android":  {
                     "version":  "2.6",
-                    "size":  2818982
+                    "code":  17,
+                    "size":  2818982,
+                    "notes":  ""
                 },
     "win":  {
-                "version":  "2.2",
-                "size":  2297856
+                "version":  "2.3",
+                "build":  14,
+                "size":  2297856,
+                "notes":  "Обновления приходят сами: программа проверяет их при запуске, каждые 15 минут и когда открываешь окно — сразу появляется окно «Доступна новая версия».",
+                "url":  "https://github.com/archer403/studypro/releases/download/win-v14/StudyPro.msi"
             }
 }
