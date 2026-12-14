@@ -1,10 +1,10 @@
 {
     "android":  {
-                    "version":  "2.3",
-                    "size":  2797766
+                    "version":  "2.4",
+                    "size":  2818982
                 },
     "win":  {
-                "version":  "1.6",
+                "version":  "1.7",
                 "size":  2269184
             }
 }
